@@ -33,6 +33,272 @@ svg.f{width:20px;height:20px;fill:currentColor;flex:none}
 
 <style>
 .top{display:flex;align-items:center;gap:14px;padding:26px 0 22px}
+.av{width:56px;height:56px;border-radius:18px;object-fit:cover;background:var(--tint);flex:none;display:block}
+.top h1{margin:0;font-size:24px;line-height:1.1;font-weight:800;letter-spacing:-.03em}
+.top p{margin:2px 0 0;font-size:14px;color:var(--soft);font-weight:500}
+.ext{margin-left:auto;display:flex;gap:6px}
+.ext a{width:44px;height:44px;border-radius:14px;background:var(--tint);display:grid;place-items:center;text-decoration:none}
+.ext a:hover{background:var(--hov)}
+.ext a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;background:var(--navy);color:var(--on);border-radius:24px;padding:24px;text-decoration:none;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;bottom:-120px;width:260px;height:260px;border-radius:50%;border:40px solid color-mix(in srgb,var(--on) 8%,transparent)}
+.hero .k{font-size:13px;font-weight:700;opacity:.65}
+.hero strong{display:block;font-size:clamp(24px,4.6vw,32px);line-height:1.1;letter-spacing:-.035em;font-weight:800;margin:6px 0 10px}
+.hero .d{font-size:14px;opacity:.8;font-weight:500}
+.big{width:64px;height:64px;border-radius:50%;background:var(--on);color:var(--navy);display:grid;place-items:center;position:relative;z-index:1;transition:transform .2s}
+.big svg.f{width:26px;height:26px;margin-left:3px}
+.hero:hover .big{transform:scale(1.07)}
+.hero:focus-visible{outline:3px solid var(--soft);outline-offset:3px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.meta span{font-size:13px;font-weight:600;color:var(--soft);background:var(--tint);border-radius:999px;padding:6px 12px}
+</style>
+<div class="app">
+  <header class="top">
+    <img class="av" src="data:image/jpeg;base64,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" alt="Foto de Bruno Siqueira" width="56" height="56">
+    <div><h1>Bruno Siqueira</h1><p>Pregações · A Ponte, Recife</p></div>
+    <div class="ext">
+      <a href="https://www.youtube.com/@somosaponte" target="_blank" rel="noopener" aria-label="Canal no YouTube"><svg class="f"><use href="#yt"/></svg></a>
+      <a href="https://open.spotify.com/show/1mMKgQedq8mGNttPg36ZSn" target="_blank" rel="noopener" aria-label="Podcast no Spotify"><svg class="f"><use href="#sp"/></svg></a>
+    </div>
+  </header>
+  <a class="hero" id="feat" href="#" target="_blank" rel="noopener">
+    <div><span class="k">Mais recente</span><strong id="featT"></strong><span class="d" id="featD"></span></div>
+    <span class="big" aria-hidden="true"><svg class="f"><use href="#play"/></svg></span>
+  </a>
+</div>
+
+<style>
+.ctl{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px}
+.sb{display:flex;align-items:center;gap:10px;background:var(--tint);border-radius:16px;padding:0 16px;color:var(--soft)}
+.sb:focus-within{box-shadow:0 0 0 2px var(--ink)}
+
+.sb input{flex:1;font:inherit;font-size:16px;font-weight:500;border:0;background:transparent;color:var(--ink);padding:13px 0;min-height:48px;outline:none}
+.sb input::placeholder{color:var(--soft)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font:inherit;font-size:14px;font-weight:650;border:0;background:var(--tint);color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.chips button:hover{background:var(--hov)}
+.chips button[aria-pressed=true]{background:var(--navy);color:var(--on)}
+.chips button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.chips .sep{flex:none;width:1px;background:var(--line);margin:6px 2px}
+</style>
+<div class="app" style="padding-bottom:0">
+  <div class="ctl">
+    <label class="sb"><svg class="f"><use href="#search"/></svg><input id="q" type="search" placeholder="Buscar pregação" aria-label="Buscar pregação"></label>
+    <div class="chips" id="chips" role="group" aria-label="Filtros"></div>
+  </div>
+</div>
+
+<style>
+.yh{display:flex;justify-content:space-between;align-items:baseline;padding:22px 4px 8px;scroll-margin-top:130px}
+.yh h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.03em}
+.yh span{font-size:13px;color:var(--soft);font-weight:600}
+ul{list-style:none;margin:0;padding:0}
+.r{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:16px;text-decoration:none;transition:background .15s}
+.r:hover{background:var(--tint)}
+.r:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.tile{width:96px;height:54px;border-radius:12px;background:var(--navy);color:var(--on);display:grid;place-items:center;flex:none;position:relative;overflow:hidden}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--tint)}
+.tile.s img{object-fit:contain}
+.tile .bd{display:none;position:absolute;right:5px;bottom:5px;width:22px;height:22px;border-radius:7px;background:rgba(11,31,77,.85);color:#fff;place-items:center}
+.tile img~.bd{display:grid}
+.tile .bd svg.f{width:12px;height:12px;margin:0}
+.tile.s{background:var(--tint);color:var(--ink)}
+.tile svg.f{width:20px;height:20px}
+.tile:not(.s)>svg.f{margin-left:2px}
+.tx{flex:1}
+.tx b{display:block;font-size:16px;font-weight:700;letter-spacing:-.015em;line-height:1.3}
+.tx small{display:block;font-size:13px;color:var(--soft);font-weight:500;margin-top:2px}
+.r>svg.f{color:var(--soft);width:18px;height:18px}
+.empty{padding:40px 4px;color:var(--soft)}
+footer{font-size:13px;color:var(--soft);padding:28px 4px 0;border-top:1px solid var(--line);margin-top:24px}
+</style>
+<main class="app" id="list" style="padding-top:0"></main>
+<div class="app"><footer>YouTube do canal Somos A Ponte e Spotify do A Ponte Cast. Quando a mensagem está nos dois, o link vai para o YouTube.</footer></div>
+
+<script>
+{
+const V=[
+["NoN102UClH4","2026-11-01","O Rei que Perdoa Pecados","d","Depois do Monte · Ep. 5"],
+["msm3u06y1Rs","2026-10-11","A Fé dos Improváveis","d","Depois do Monte · Ep. 2"],
+["dVMBGoYls2Q","2026-08-16","Tesouros eternos e a ansiedade do coração","d"],
+["C7YRVYRIAAQ","2026-06-21","Luz e perseguição","d"],
+["1NPE4I3LF_g","2026-06-07","O Descanso da Alma Madura","d"],
+["kohZSy7T8E0","2026-04-28","Como ter fome de Deus?","t"],
+["izAc3e5NntI","2026-04-19","Moldados pelo Verdadeiro Evangelho","d","Ep. 1"],
+["m7OMvxMRUV4","2026-02-15","O grande inimigo","d"],
+["KM6Rqh9nNO4","2026-01-11","Graça pra quem peca e pra quem sofre","d"],
+["nLhfVQD06Nw","2025-12-28","Último culto de 2025","d"],
+["glFbFWclTN0","2025-11-30","Atos 28:30-31","d"],
+["q7neS_J43u8","2025-11-09","Atos 22:1-22","d"],
+["7nZ9a-TvK9A","2025-10-26","As 5 solas","d"],
+["Y-zMd8TcgwY","2025-09-28","Atos 16:1-40","d"],
+["TwDPL96QMwM","2025-09-21","Verdades Difíceis de Engolir · Ep. 1","t"],
+["wgTk7o1FrVI","2025-08-31","Ressignificando o sofrimento","d"],
+["I6WFokyvotE","2025-08-24","Das profundezas, a esperança","d"],
+["XgUwZXCnppk","2025-08-17","O maior milagre","e"],
+["PQvguGd4NaE","2025-05-25","Culto de jovens","e"],
+["kzIXaQrsYRc","2025-04-12","Culto de jovens","e"],
+["kzvPeq7UeXY","2025-02-15","Culto da Toca · Ep. 2","t"],
+["adEGhhIU2rQ","2024-12-22","Culto de jovens","e"],
+["zvcBxRWnsNs","2024-12-21","Último culto do ano","t"],
+["Tyw457Yb9Qs","2024-06-16","1 Coríntios · Ep. 1","d"],
+["2E3Ql7TSdXY","2024-05-12","Culto da manhã","d"],
+["aQmrI9xP17o","2024-05-05","Culto da noite","d"],
+["ZDigHHA9Bbc","2024-04-28","Culto da manhã","d"],
+["JbRSiFpE7pU","2024-03-31","Culto de Páscoa","d"],
+["4Ks_Vsbq97Y","2024-03-24","Culto da manhã","d"],
+["YGbBmRzXmXs","2024-03-10","Culto da noite","d"],
+["kwGalYNuu9k","2024-02-18","Culto da manhã","d"],
+["H7PU8WsywwU","2024-02-11","Culto da manhã","d"],
+["qTn1jyyvOzI","2024-02-11","Culto da noite","d"],
+["dzQGRS-JW8c","2024-02-04","Nosso Legado","d"],
+["gi4uNEEiGyc","2024-01-21","Primeiro culto do ano","e"],
+["v0UkQRw88qQ","2024-01-14","Culto da tarde","d"],
+["8REi1Mjjf38","2024-01-07","Culto da manhã","d"],
+["75hdvHN1mQk","2023-12-10","O Contraste","d"],
+["c792kXnP2ek","2023-11-12","Culto da tarde","d"],
+["eUfIgDl2450","2023-11-10","Além do que se vê · Ep. 2","t"],
+["UiUjYelIbkU","2023-10-28","Além do que se vê · Ep. 1","t"],
+["yrcXHZBjBPA","2023-10-22","Teologia da Cruz · Ep. 3","d"],
+["hV-2qnWLyfs","2023-10-08","Culto da tarde","d"],
+["ffP6BvzAzTw","2023-09-30","O milagre da amizade","t"],
+["9aPVgwOBVVk","2023-09-17","Justiça e o Fruto do Espírito","d"],
+["M84sPAQYY0E","2023-09-10","Boas Novas","d"],
+["Y-crkMMYaNs","2023-08-27","Costume de Casa · Ep. 4: Comunhão","d"],
+["hGLZlczvk1E","2023-08-13","Costume de Casa · Ep. 2: Leitura Bíblica","d"],
+["2v-3WI8NHsQ","2023-08-13","Missio Dei · Ep. 1","t"],
+["1MyTA2qMfk4","2023-07-16","Trigo & Joio · Ep. 2","t"],
+["797UlAIMJ_c","2023-07-09","Culto da manhã","d"],
+["9r2gQZyyPyM","2023-07-09","Trigo & Joio · Ep. 1","t"],
+["VA8R3boXjuA","2023-05-14","As Crises da Transformação","t"],
+["q4_UYTAnvT4","2023-04-30","Culto Pós-Entocados","t"],
+["0r-RkpAjpf4","2023-03-25","Verdades Difíceis de Engolir · Ep. 3","t"],
+["_0ZfhpNDSTo","2023-03-11","Verdades Difíceis de Engolir · Ep. 1","t"],
+["73QOQNnDbOo","2023-02-11","Viva Intencionalmente · Ep. 3","t"],
+["YlW1w5lblJA","2023-02-04","Viva Intencionalmente · Ep. 2","t"],
+["2g6zXafSo7I","2023-01-29","Força para Servir","d"],
+["kf88uWAhJes","2023-01-28","Viva Intencionalmente · Ep. 1","t"],
+["-18FMU4_oVE","2023-01-01","Culto da tarde","d"],
+["MlgiXwOjmJg","2022-12-25","Maria","d"],
+["Yct0xBJbDA4","2022-12-18","Lia","d"],
+["rFQlXuLNBLw","2022-11-13","Colossenses 2","d"],
+["GhbQulG9CaI","2022-11-06","Colossenses 1","d"],
+["QmqHWHRWkX8","2022-11-05","Doutrina e Devoção · Ep. 1","t"],
+["bXVH4W8IXWY","2022-10-30","A Glória de Deus hoje","d"],
+["XFCtnZoRxtg","2022-10-15","Brincando com Deus · Ep. 2","t"],
+["EqPrRUO-IEU","2022-09-25","A Cura Final","d"],
+["Cb5Q3ZiiABA","2022-09-24","E se...? · Ep. 3","t"],
+["y5Qq1g4732c","2022-09-18","Provações","d"],
+["cgCr4lNzqDM","2022-09-17","E se...? · Ep. 2","t"],
+["fgiGdpVoMeI","2022-08-28","Sofrimento e propósito","d"],
+["CZYVb9PlA38","2022-08-20","Discipulado · Ep. 2","t"],
+["415lCr_Lcgw","2022-07-31","Efésios 6:1-24","d"],
+["cRKutRSI4rQ","2022-07-24","Efésios 5:15-33","d"],
+["Q3rxGp2ZwS4","2022-07-03","Efésios 4:1-16","d"],
+["L960-oXgfhk","2022-06-12","Efésios 1:15-23","d"],
+["NqKVwgDYlQE","2022-05-29","Culto da manhã, com Guilherme Franco e Digo Karagulian","d"],
+["7kz56MJ4zto","2022-05-01","Graça que Transforma","d"],
+["TsrOq6mn94Y","2022-03-19","Culto de recebimento de novos membros","t"],
+["jL_lQWFc63U","2022-02-27","Curados","d"],
+["ZGtI1ubjjzc","2022-02-06","Questionamentos","d"],
+["WWyZ-6yId4s","2021-12-12","Os Pastores","d"],
+["oDUFB1JleoA","2021-10-10","Somente a Fé","d"],
+["PP8t4_XNbCA","2021-02-14","Culto da manhã","d"],
+["JxPJVwbEF5g","2020-07-21","Números 6","o"],
+["5m2ArtUSj5g","2020-07-05","Entendimento em meio à Confusão","p"],
+["JQunoZkxMtA","2020-05-26","Filipenses 3:10-12","o"],
+["ZAcA7bKIQaQ","2020-05-05","Salmos 126","o"],
+["voHQ9Oa1sBg","2020-03-24","Live de Oração","o"],
+["1WvZLmsgSrviFLdNrmjYui","2026-10-18","O Custo de Seguir o Rei","d","Depois do Monte · Ep. 3","s"],
+["2r1iHeTK9Mnk67zqbaoDNE","2026-09-27","Até que Ele venha","d","","s"],
+["3J2cv0qziWUMK1ekoewlxh","2026-08-23","A Oração e a Porta Estreita","d","","s"],
+["3AXIeaZFP6zey9mnf7c9es","2026-06-14","Bênçãos Paradoxais","d","","s"],
+["4BYj8HvDxXyVf8C0ay48r2","2026-03-22","Proclamadores de quem nos chamou","d","","s"],
+["2jWa9OOlM6lVRuV5BT91M8","2026-02-01","Contato com a Dor","d","","s"],
+["4WmLtzx9rhV4Vv77qvfOo8","2026-01-04","Culto da tarde","d","","s"],
+["6UuwsMdlWtGaxMy7Bb4Q4m","2023-10-08","Teologia da Cruz · Ep. 1","d","","s"],
+["4t71Ea0unSaVkjknkBqVBn","2023-04-30","Dinheiro","d","","s"],
+["5lpMchuiMFbKNXdv4aXqJo","2023-04-02","A Mesa dos Discípulos","d","","s"],
+["0cRHhUAZMM0LyTtR0XOE9G","2023-02-19","O Filho Que Fica","d","","s"]
+];
+const TAG={d:"Domingo",t:"Toca",e:"Jovens",o:"Oração",p:"Culto na praia"};
+const MES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const MESX=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const ic=n=>`<svg class="f" aria-hidden="true"><use href="#${n}"/></svg>`;
+V.sort((a,b)=>b[1].localeCompare(a[1]));
+const isS=v=>v[5]==="s";
+const url=v=>isS(v)?"https://open.spotify.com/episode/"+v[0]:"https://www.youtube.com/watch?v="+v[0];
+const SPI={"1WvZLmsgSrviFLdNrmjYui":"fa/ab67656300005f1f89cee89246df6474f6632b16","2r1iHeTK9Mnk67zqbaoDNE":"fa/ab67656300005f1f614e26acaeafa7a4d7aebfee","3J2cv0qziWUMK1ekoewlxh":"fa/ab67656300005f1f254bd9239cee2b30b99b8068","3AXIeaZFP6zey9mnf7c9es":"fa/ab67656300005f1fbf7e9929a87ce039fcc2b431","4BYj8HvDxXyVf8C0ay48r2":"fa/ab67656300005f1f02bc5221c289a9eb134b17d7","2jWa9OOlM6lVRuV5BT91M8":"fa/ab67656300005f1fa5d4cd9da20db3a89de68ada","4WmLtzx9rhV4Vv77qvfOo8":"fa/ab67656300005f1f511fa953bcc9cda73e8bbc11","6UuwsMdlWtGaxMy7Bb4Q4m":"fa/ab67656300005f1fb9585eb31844fff31f65b7b2","4t71Ea0unSaVkjknkBqVBn":"fa/ab67656300005f1fb9585eb31844fff31f65b7b2","5lpMchuiMFbKNXdv4aXqJo":"fa/ab67656300005f1fb9585eb31844fff31f65b7b2","0cRHhUAZMM0LyTtR0XOE9G":"ak/ab67656300005f1ff5c01f0a4ebd14b3f1b2d69a"};
+const cover=v=>isS(v)?(SPI[v[0]]?"https://image-cdn-"+SPI[v[0]].replace("/",".spotifycdn.com/image/"):"https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fb9585eb31844fff31f65b7b2"):"https://i.ytimg.com/vi/"+v[0]+"/mqdefault.jpg";
+const parts=d=>{const [y,m,dd]=d.split("-").map(Number);return {y,m,d:dd}};
+
+const f=V[0],fp=parts(f[1]);
+document.getElementById("feat").href=url(f);
+document.getElementById("featT").textContent=f[2];
+document.getElementById("featD").textContent=fp.d+" de "+MESX[fp.m-1]+" de "+fp.y+" · "+(isS(f)?"Spotify":"YouTube");
+
+const years=[...new Set(V.map(v=>v[1].slice(0,4)))];
+
+let cur="all";
+const chips=document.getElementById("chips");
+const opts=[["all","Todas"],...Object.entries(TAG).filter(([k])=>V.some(v=>v[3]===k)),["sep"],...years.map(y=>["y"+y,y])];
+chips.innerHTML=opts.map(([k,l])=>k==="sep"?'<span class="sep" aria-hidden="true"></span>':`<button type="button" data-k="${k}" aria-pressed="${k==="all"}">${esc(l)}</button>`).join("");
+chips.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.k;for(const x of chips.querySelectorAll("button"))x.setAttribute("aria-pressed",x===b);draw()});
+const q=document.getElementById("q");
+q.addEventListener("input",draw);
+
+const SHOW="https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fb9585eb31844fff31f65b7b2";
+document.addEventListener("error",e=>{const im=e.target;if(im.tagName!=="IMG"||!im.closest(".tile"))return;if(im.src!==SHOW){im.src=SHOW;im.parentElement.classList.add("s")}else im.remove()},true);
+function draw(){
+  const t=norm(q.value.trim());
+  const ok=v=>cur==="all"||(cur[0]==="y"?v[1].startsWith(cur.slice(1)):v[3]===cur);
+  const L=V.filter(v=>ok(v)&&(!t||norm(v[2]+" "+(v[4]||"")+" "+TAG[v[3]]).includes(t)));
+  const ys=[...new Set(L.map(v=>v[1].slice(0,4)))];
+  document.getElementById("list").innerHTML=ys.length?ys.map(y=>{const R=L.filter(v=>v[1].startsWith(y));return `<section><div class="yh"><h2>${y}</h2><span>${R.length} ${R.length>1?"mensagens":"mensagem"}</span></div><ul>${R.map(v=>{const p=parts(v[1]);const s=isS(v);const sub=[`${p.d} ${MES[p.m-1]}`,TAG[v[3]],v[4],s?"Spotify":""].filter(Boolean).map(esc).join(" · ");return `<li><a class="r" href="${esc(url(v))}" target="_blank" rel="noopener"><span class="tile${s?" s":""}" aria-hidden="true">${ic(s?"head":"play")}${cover(v)?`<img src="${esc(cover(v))}" alt="" loading="lazy">`:""}<i class="bd">${ic(s?"head":"play")}</i></span><span class="tx"><b>${esc(v[2])}</b><small>${sub}</small></span>${ic("chev")}</a></li>`}).join("")}</ul></section>`}).join(""):'<p class="empty">Nenhuma pregação encontrada.</p>';
+}
+draw();
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pregações · Bruno Siqueira</title>
+<meta name="claude:search" content="Lista com todas as pregações de Bruno Siqueira no YouTube e no Spotify da igreja, da mais recente para a mais antiga. Visual de app de streaming branco com azul-escuro no modo claro e azul-escuro com branco no modo escuro, com busca, filtros por culto e por ano e um destaque para a mensagem mais recente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#0b1f4d;--navy:#0b1f4d;--on:#ffffff;--soft:#5f6d93;--line:#e8ecf4;--tint:#f2f5fb;--hov:#e3e9f5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1f4d;--ink:#ffffff;--navy:#ffffff;--on:#0b1f4d;--soft:#b4c0dd;--line:#2a4380;--tint:#16306b;--hov:#1f3c80}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1f4d;--ink:#ffffff;--navy:#ffffff;--on:#0b1f4d;--soft:#b4c0dd;--line:#2a4380;--tint:#16306b;--hov:#1f3c80}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.app{max-width:760px;margin:0 auto;padding:0 18px 48px}
+svg.f{width:20px;height:20px;fill:currentColor;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></symbol>
+  <symbol id="head" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v5.5A2.5 2.5 0 0 0 5.5 20H7a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H5v-1a7 7 0 0 1 14 0v1h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h1.5a2.5 2.5 0 0 0 2.5-2.5V12a9 9 0 0 0-9-9z"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.06l4.24 4.24a1 1 0 0 1-1.4 1.4l-4.24-4.24A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M9.3 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 1 1-1.4-1.4l5.3-5.3-5.3-5.3a1 1 0 0 1 0-1.4z"/></symbol>
+  <symbol id="yt" viewBox="0 0 24 24"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></symbol>
+  <symbol id="sp" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 14.4a.75.75 0 0 1-1 .25c-2.8-1.7-6.3-2.1-10.4-1.2a.75.75 0 1 1-.33-1.46c4.5-1 8.4-.6 11.5 1.4a.75.75 0 0 1 .25 1zm1.3-2.9a.94.94 0 0 1-1.3.3c-3.2-2-8-2.5-11.8-1.4a.94.94 0 1 1-.54-1.8c4.3-1.3 9.6-.7 13.3 1.6a.94.94 0 0 1 .3 1.3zm.1-3c-3.8-2.3-10.2-2.5-13.9-1.4a1.1 1.1 0 1 1-.65-2.15c4.2-1.3 11.3-1 15.7 1.6a1.1 1.1 0 0 1-1.15 1.95z"/></symbol>
+</svg>
+
+<style>
+.top{display:flex;align-items:center;gap:14px;padding:26px 0 22px}
 .av{width:56px;height:56px;border-radius:18px;background:var(--navy);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:20px;letter-spacing:-.02em;flex:none}
 .top h1{margin:0;font-size:24px;line-height:1.1;font-weight:800;letter-spacing:-.03em}
 .top p{margin:2px 0 0;font-size:14px;color:var(--soft);font-weight:500}
